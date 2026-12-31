@@ -4,6 +4,8 @@
 
 I designed this lab to study how identity services, network segmentation and central logging interact in a small enterprise environment. This is a summary of my build guide. Deployment and end-to-end testing are pending verification.
 
+[Deutsch · Das Lab schrittweise planen, aufbauen und prüfen](Nachbau.md)
+
 ## Architecture
 
 ```mermaid
