@@ -4,7 +4,7 @@
 
 **Ein Windows-Unternehmensnetz in VMware Workstation aufbauen, absichern und prüfen**
 
-[**Bauplan**](Nachbau.md) · [**Alle 14 Gäste**](Nachbau.md#inventar) · [**Direkt ausprobieren**](#simulation) · [**Abnahme**](Abnahme.md)
+[**Bauplan**](Nachbau.md) · [**Installationsmatrix mit 14 Gästen**](Installationsmatrix.md) · [**Alle 14 Gäste**](Nachbau.md#inventar) · [**Direkt ausprobieren**](#simulation) · [**Abnahme**](Abnahme.md)
 
 </div>
 
