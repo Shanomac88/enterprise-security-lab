@@ -6,15 +6,25 @@
 
 <a name="quellen"></a>
 
-## Was ist belegt und was ist eine Entscheidung für dieses Beispiel?
+## Was belegt der Build Guide v4.0?
 
-| Grundlage | Aussage | Konsequenz für diesen Nachbau |
+Die drei erneut bereitgestellten v4.0-Fassungen und der geprüfte Build Guide v3.2 nennen im Titel 14 VMs. Die vollständige Adresstabelle in den vier Dokumenten enthält 16 Datenzeilen. Zwei davon gehören zu derselben OPNsense-VM und bezeichnen ihre WAN- und LAN-Seite. Es bleiben **15 verschiedene Maschinen**. Das sind 14 Endsysteme plus die separat installierte Firewall. Die letzte Zusammenfassung des Guides nennt weiterhin 14 VMs. Die Tabelle belegt die Rollen, während die beabsichtigte Gesamtzählung offenbleibt. Eine tatsächlich erfolgte Inbetriebnahme ergibt sich daraus ebenfalls nicht.
+
+| Original laut v4.0 | Segment im Original | Umsetzung im öffentlichen Nachbau |
 | --- | --- | --- |
-| Frühe Architekturskizze aus der 2.x-Reihe | Fünf Server, drei Arbeitsplätze, ein Verwaltungsplatz, drei Übungsrollen, Monitoring und Web ergeben 14 Endsysteme. Die Firewall ist separat eingezeichnet. | Einschließlich eigener Firewall-VM ergäbe diese Lesart 15 Gäste. Die Skizze ist keine finale Stückliste. |
-| Build Guide 3.2 und begleitende Lernunterlagen | Die Unterlagen nennen 14 VMs. AD, PKI, Datei- und Datenbankdienste, Verwaltung, Arbeitsplätze, Monitoring und DMZ tauchen in den Planungsständen auf. | Die Rollen werden erklärt. Eine Nennung belegt weder einen Installationserfolg noch die genaue Zählung der letzten Version. |
-| Spätere Planungsnotizen zu 4.0 | Sechs interne virtuelle Netze und eine zusätzliche NAT-Anbindung für OPNsense sind nachvollziehbar. Eine abschließend bestätigte Zuordnung aller 14 Plätze zur letzten Version fehlt. | Die Firewall zählt hier als Gast 01. Übungsnetz und Adressen wurden für die öffentliche Fassung neu aufgeteilt. |
+| OPNsense | WAN über VMnet8, LAN und weitere Adapter über VMnet1 bis VMnet6 | [FW01](Netzwerk.md#fw01). Wartungs-NAT nur zeitweise. VMnet6 bleibt von der Firewall getrennt. |
+| DC01 und DC02 | Server, VMnet1 | [Domäne und DNS](Identitaet.md#dc01), [Replikation](Identitaet.md#dc02) |
+| ADCS01 | Server, VMnet1 | [CA mit begrenzter Pilotvorlage](Identitaet.md#adcs01) |
+| FILE01 und SQL01 | Server, VMnet1 | [SMB und NTFS](Dienste.md#file01), [SQL-Dienstkonto und Restore](Dienste.md#sql01) |
+| WS01, WS02 und WS03 | Clients, VMnet2 | [Pilot, Vergleich und Support](Clients.md) mit einem kontrollierten GPO-Umfang |
+| JUMP01 | Verwaltung, VMnet3 | [Verwaltungsstation an der Konsole](Identitaet.md#jump01) |
+| SIEM01 | SIEM, VMnet5 | [Zentrale Protokollierung](Monitoring.md#siem01) im öffentlichen VMnet4 |
+| WEB01 | DMZ, VMnet6 | [Interner HTTPS-Testdienst](Web.md#web01) im öffentlichen VMnet5 |
+| Kali-Ops | Übungsnetz, VMnet4 | Die Aufgabe der lokalen Beobachtung findet sich als [defensive Offline-Auswertung](Uebungsnetz.md#auswert01) wieder. |
+| Kali-C2 | Übungsnetz, VMnet4 | Die Rolle ist historisch belegt. Der öffentliche Nachbau enthält keinen Steuerdienst. Die Gegenprobe für Sollzustand und Abweichung läuft lokal auf [PROBE01](Uebungsnetz.md#probe01). |
+| Redirector | Übungsnetz, VMnet4 | Separater Gast im Original. Im Nachbau wird Zustellung ausschließlich am defensiven [Protokollweg von FW01 zu SIEM01](Monitoring.md#siem01) geprüft. Es gibt keinen zusätzlichen Weiterleitungsdienst. |
 
-**Die folgende Tabelle ist ein reproduzierbarer Entwurf.** Die Nummern, IP-Adressen, Ressourcen, Testkonten und OU-Namen sind Laborwerte. FW01 und SIEM01 bezeichnen die Firewall- und Monitoringrolle. SQL01 ist durch vorangehende Planungsstände belegt. Seine endgültige Zuordnung in der letzten Fassung ist ebenso offen wie die Zählweise der Übungssysteme. Die historischen Übungsideen umfassten eine Arbeitsstation, eine Steuer- und eine Weiterleitungsrolle. In diesem defensiven Nachbau gibt es keinerlei Steuer- oder Weiterleitungsdienst. Die zwei separat markierten Lehrbeispiele untersuchen stattdessen künstliche Daten und die Wiederherstellung. Es liegen keine Messwerte eines vollständig abgenommenen VMware-Aufbaus vor.
+Der **öffentliche Bauplan** zählt FW01 mit und verwendet 12 belegte Infrastrukturrollen plus zwei eigene Offline-Beispiele. IP-Adressen, Ressourcen, OU-Namen, Testkonten und die Zuordnung von VMnet4 bis VMnet6 sind Planwerte für dieses Beispiel. Der Learning Guide liefert den Ablauf aus Ziel, Vorbereitung, Durchführung, Sollbefund, Auswertung und Korrektur. Die Zero-Trust-Bewertung liefert Prüfthemen wie Segmentierung, SMB-Signierung und Audit-Richtlinien. Der Nachbau setzt sie in kleinen, nachvollziehbaren Pilotversuchen um.
 
 <a name="inventar"></a>
 
