@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 1320 800" role="img" aria-labelledby="tit desc"><title id="tit">FW01 · Welcher Adapter führt wohin?</title><desc id="desc">Schalter im Editor und Anschluss der Firewallkarten. Adapter sieben bleibt getrennt.</desc>
+<rect width="1320" height="800" rx="24" fill="#0b182c"/><g font-family="Segoe UI,Arial,sans-serif" fill="#f3f8ff"><text x="44" y="52" font-size="18" font-weight="700" fill="#70e4d3" letter-spacing="3">VMWARE WORKSTATION    /    ZUORDNUNG</text><text x="44" y="111" font-size="46" font-weight="700">FW01 · Welcher Adapter führt wohin?</text>
+<text x="66" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">KARTE</text>
+<text x="187" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">SWITCH</text>
+<text x="372" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">INTERFACE</text>
+<text x="624" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">MODUS</text>
+<text x="810" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">HOST-NIC</text>
+<text x="1003" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">DHCP</text>
+<text x="1110" y="181" font-size="17" fill="#90aec8" font-weight="700" text-anchor="start">LINK</text>
+<rect x="43" y="202" width="1232" height="63" rx="16" fill="#12263e"/>
+<text x="66" y="242" font-size="22" fill="#adc4d9" font-weight="700" text-anchor="start">01</text>
+<text x="187" y="242" font-size="22" fill="#adc4d9" font-weight="700" text-anchor="start">VMnet8</text>
+<text x="372" y="242" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">WAN</text>
+<text x="624" y="242" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">NAT</text>
+<text x="810" y="242" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Standard</text>
+<text x="1003" y="242" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">an</text>
+<text x="1110" y="242" font-size="22" fill="#ffbf74" font-weight="500" text-anchor="start">Wartung</text>
+<rect x="43" y="274" width="1232" height="63" rx="16" fill="#172e4a"/>
+<text x="66" y="314" font-size="22" fill="#64dfc9" font-weight="700" text-anchor="start">02</text>
+<text x="187" y="314" font-size="22" fill="#64dfc9" font-weight="700" text-anchor="start">VMnet1</text>
+<text x="372" y="314" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">LAN / SERVER</text>
+<text x="624" y="314" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="314" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">an · .254</text>
+<text x="1003" y="314" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="314" font-size="22" fill="#6adeca" font-weight="500" text-anchor="start">verbunden</text>
+<rect x="43" y="346" width="1232" height="63" rx="16" fill="#12263e"/>
+<text x="66" y="386" font-size="22" fill="#84beff" font-weight="700" text-anchor="start">03</text>
+<text x="187" y="386" font-size="22" fill="#84beff" font-weight="700" text-anchor="start">VMnet2</text>
+<text x="372" y="386" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">CLIENT</text>
+<text x="624" y="386" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="386" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1003" y="386" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="386" font-size="22" fill="#6adeca" font-weight="500" text-anchor="start">verbunden</text>
+<rect x="43" y="418" width="1232" height="63" rx="16" fill="#172e4a"/>
+<text x="66" y="458" font-size="22" fill="#c6a5ff" font-weight="700" text-anchor="start">04</text>
+<text x="187" y="458" font-size="22" fill="#c6a5ff" font-weight="700" text-anchor="start">VMnet3</text>
+<text x="372" y="458" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">ADMIN</text>
+<text x="624" y="458" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="458" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1003" y="458" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="458" font-size="22" fill="#6adeca" font-weight="500" text-anchor="start">verbunden</text>
+<rect x="43" y="490" width="1232" height="63" rx="16" fill="#12263e"/>
+<text x="66" y="530" font-size="22" fill="#ffc375" font-weight="700" text-anchor="start">05</text>
+<text x="187" y="530" font-size="22" fill="#ffc375" font-weight="700" text-anchor="start">VMnet4</text>
+<text x="372" y="530" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">LOG</text>
+<text x="624" y="530" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="530" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1003" y="530" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="530" font-size="22" fill="#6adeca" font-weight="500" text-anchor="start">verbunden</text>
+<rect x="43" y="562" width="1232" height="63" rx="16" fill="#172e4a"/>
+<text x="66" y="602" font-size="22" fill="#87d5ff" font-weight="700" text-anchor="start">06</text>
+<text x="187" y="602" font-size="22" fill="#87d5ff" font-weight="700" text-anchor="start">VMnet5</text>
+<text x="372" y="602" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">DMZ</text>
+<text x="624" y="602" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="602" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1003" y="602" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="602" font-size="22" fill="#6adeca" font-weight="500" text-anchor="start">verbunden</text>
+<rect x="43" y="634" width="1232" height="63" rx="16" fill="#12263e"/>
+<text x="66" y="674" font-size="22" fill="#c6d1de" font-weight="700" text-anchor="start">07</text>
+<text x="187" y="674" font-size="22" fill="#c6d1de" font-weight="700" text-anchor="start">VMnet6</text>
+<text x="372" y="674" font-size="22" fill="#f1f7fc" font-weight="700" text-anchor="start">Reserve</text>
+<text x="624" y="674" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">Host-only</text>
+<text x="810" y="674" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1003" y="674" font-size="22" fill="#f1f7fc" font-weight="500" text-anchor="start">aus</text>
+<text x="1110" y="674" font-size="22" fill="#ffbf74" font-weight="500" text-anchor="start">getrennt</text>
+<text x="46" y="758" font-size="23" fill="#c4d7ec" font-weight="500" text-anchor="start">Adapter 7 bleibt auch beim Einschalten getrennt. Nur VMnet1 hat intern einen Hostadapter.</text>
+
+</g></svg>
