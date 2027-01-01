@@ -2,7 +2,7 @@
 
 [Übersicht](README.md) · [Quellen und Abgrenzung](Nachbau.md) · [VMware](VMware.md) · [Abnahme](Abnahme.md)
 
-**Einordnung** · Die historischen Entwürfe enthalten zusätzliche Übungsrollen. Ihre genaue Zählung in der letzten Fassung ist offen. Die beiden folgenden Namen und Aufgaben sind ausdrücklich **eigene defensive Beispiele**. Hier werden weder Fremdsysteme angesprochen noch Agenten zur Fernsteuerung, simulierte Angriffe oder Weiterleitungsdienste eingerichtet.
+**Einordnung** · Die Adresstabelle des Build Guide v4.0 führt Kali-Ops, Kali-C2 und Redirector als drei getrennte Gäste. Der [Quellenabgleich](Nachbau.md#quellen) zeigt die Übertragung ihrer Lernziele in den öffentlichen Bauplan. Die beiden folgenden Namen und Aufgaben sind **eigene defensive Beispiele**. Hier werden weder Fremdsysteme angesprochen noch Agenten zur Fernsteuerung, simulierte Angriffe oder Weiterleitungsdienste eingerichtet.
 
 Im ersten Versuch erkennst du eine doppelt gelieferte Meldung. Im zweiten Versuch entscheidest du, welcher Dateistand zu einer gesicherten Referenz passt. Alle Daten werden vor Ort erfunden. Beide Übungen funktionieren sogar bei getrenntem virtuellem Adapter.
 
