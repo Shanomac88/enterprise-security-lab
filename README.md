@@ -19,6 +19,16 @@ In diesem Labor baust du die beteiligten Dienste selbst auf. Du prüfst jeden Ü
 > [!IMPORTANT]
 > Dies ist ein defensiver **Nachbau mit 14 Gästen**. Der Build Guide v4.0 nennt 14 VMs. Seine Inventartabelle führt 14 Endsysteme und eine eigene Firewall-VM. Der [Quellenabgleich](Nachbau.md#quellen) zeigt alle Originalrollen und ihre Zuordnung zum Nachbau. Die Nummern 13 und 14 sind eigene Offline-Beispiele. Die vollständige VMware-Abnahme steht aus.
 
+## Dein erster Durchlauf
+
+Stell dir das Labor wie ein kleines Büro im Rechner vor. **WS01** ist der Arbeitsplatz, **DC01** prüft die Anmeldung und hilft dabei, Dienste im Netz zu finden. **FILE01** bewahrt die Datei auf. **FW01** entscheidet, ob die Verbindung zwischen zwei Netzen zustande kommt. **DC02** hält eine zweite Kopie des Verzeichnisses bereit. Eine VM ist hier ein eigener virtueller Rechner mit einer festgelegten Aufgabe.
+
+1. **Nur ausprobieren** · Lade über **Code → Download ZIP** alle Dateien, entpacke sie und öffne PowerShell 7 im Ordner mit `Test-Labor.ps1`. Unter Windows kannst du im Explorer die Adresszeile dieses Ordners auswählen, `pwsh` eingeben und Enter drücken. Kontrolliere mit `Get-Item .\Test-Labor.ps1`, ob du im richtigen Ordner bist. Starte dann die [Simulation](#simulation). Acht erfolgreiche Fälle zeigen, dass du den erwarteten Fehlern die richtige Ursache zuordnen kannst.
+2. **Den Dateifall in VMware nachbauen** · Plane zuerst fünf Gäste für den Dateitest. Richte FW01 und beide DCs ein, dann FILE01 und WS01. JUMP01 kommt bei Bedarf für die getrennte Identitätsverwaltung hinzu. Wenn weniger Speicher verfügbar ist, beginne mit den [kleineren Sitzungen](Nachbau.md#inventar). Prüfe erst DNS, dann den Verbindungsweg zum Server und zuletzt die Dateirechte. Öffne [die zwei Testanmeldungen](Abnahme.md#dateitest) erst, wenn die beteiligten VMs eingerichtet sind.
+3. **Den restlichen Aufbau ergänzen** · Folge der Reihenfolge im [Bauplan](Nachbau.md#baufolge). Ergänze Zertifikatsdienst, Datenbank, weitere Arbeitsplätze, Protokollierung und Webdienst. Die [Abnahmeliste](Abnahme.md#pruefliste) zeigt, welchen Sollbefund du je Gast praktisch prüfen kannst.
+
+Wenn der öffentliche Bauplan und die Originalunterlagen unterschiedlich zählen, hilft der [Quellenabgleich](Nachbau.md#quellen). Die Simulation und der tatsächliche VMware-Aufbau haben getrennte Prüfergebnisse.
+
 ## Inhaltsverzeichnis
 
 | Kapitel | Was du einrichtest | Woran du erkennst, dass es funktioniert |
