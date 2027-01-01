@@ -2,123 +2,74 @@
 
 # Enterprise Security Lab
 
-**VMware Workstation · Active Directory · PKI · Netzwerksegmentierung · Wazuh**
+**Ein Windows-Unternehmensnetz in VMware Workstation aufbauen, absichern und prüfen**
 
-[**Ohne VMware testen**](#simulation) · [**Schnellstart**](#schnellstart) · [**Aufbauanleitung**](Nachbau.md) · [**Prüfskript**](Test-Labor.ps1) · [**Abnahmeprotokoll**](Abnahme.md)
+[**Bauplan**](Nachbau.md) · [**Alle 14 Gäste**](Nachbau.md#inventar) · [**Direkt ausprobieren**](#simulation) · [**Abnahme**](Abnahme.md)
 
 </div>
 
-![Netzplan mit vier verbundenen Bereichen und einem vollständig getrennten Übungsnetz](Netzplan.svg)
+Ein Benutzer kann sich an Windows anmelden, findet aber seine Datei nicht. Der Kollege am selben Rechner öffnet sie problemlos. Liegt es am DNS, am Anmeldevorgang, an der Firewall oder an den Dateirechten?
 
-> **Projektstand · Planung und Dokumentation.** Ich habe eine Umgebung mit 14 virtuellen Maschinen konzipiert. Der Netzplan zeigt eine nachbaubare Variante mit frei gewählten Laborwerten. Die vollständige Installation und der Ende-zu-Ende-Test stehen noch aus.
+In diesem Labor baust du die beteiligten Dienste selbst auf. Du prüfst jeden Übergang mit einer erlaubten und einer abgewiesenen Anfrage. Zum Schluss verfolgst du ein Ereignis bis zur zentralen Auswertung und holst Daten aus einer Sicherung zurück.
 
-## Ein Fall aus dem IT-Support
+[![Netzplan mit Firewall, den fünf verbundenen Bereichen und einem vollständig getrennten Übungsnetz](Netzplan.svg)](Netzplan.svg)
 
-**„Ich kann mich anmelden, aber ich komme nicht an die Datei.“**
+*Die Nummern führen über das [Inventar](Nachbau.md#inventar) zum jeweiligen Aufbau. Die letzten beiden Gäste bleiben offline. Ein Klick öffnet den Netzplan in voller Größe.*
 
-Die erste Frage ist, ob der Arbeitsplatz den richtigen Server findet. Dann prüfst du die Verbindung, die Anmeldung und zuletzt die tatsächlichen Rechte. Im Lab kannst du denselben Zugriff mit zwei Testkonten vergleichen. Das eine darf eine Datei lesen, das andere muss abgewiesen werden. Anschließend suchst du den Anmeldevorgang in der zentralen Ereignisansicht.
+> [!IMPORTANT]
+> Dies ist ein defensiver **Nachbau mit 14 Gästen**. Die älteren Projektstände zählen Firewall und Übungsrollen unterschiedlich. Die Nummern 13 und 14 sind eigene Offline-Beispiele. Der [Quellenabgleich](Nachbau.md#quellen) erklärt die offenen Zuordnungen. Die vollständige VMware-Abnahme steht aus.
 
-| Versuch | Das richtest du ein | Woran du den Erfolg erkennst |
+## Inhaltsverzeichnis
+
+| Kapitel | Was du einrichtest | Woran du erkennst, dass es funktioniert |
 | --- | --- | --- |
-| 01 · [Grundnetz](Nachbau.md#grundnetz) | Drei VMs in einem abgeschlossenen VMware-Segment | DC1, FILE1 und PC1 erreichen die freigegebenen Dienste ohne Verbindung zum Heimnetz. |
-| 02 · [Domäne](Nachbau.md#domaene) | Active Directory, DNS und zwei Benutzer | PC1 findet den Domänencontroller und meldet das Testkonto an. |
-| 03 · [Dateifreigabe](Nachbau.md#freigabe) | Gruppen, SMB und NTFS | Lesen erlaubt, Schreiben abgewiesen, zweites Konto ohne Lesezugriff. |
-| 04 · [Zertifikate](Nachbau.md#zertifikate) | CA1 mit einer begrenzten Computervorlage | PC1 erhält ein Zertifikat mit dem richtigen Namen und Aussteller. |
-| 05 · [Ereignisse](Nachbau.md#wazuh) | Wazuh-Server und Agent | Eine lokale Anmeldung lässt sich zentral wiederfinden. |
-| 06 · [Ausbau](Nachbau.md#ausbau) | Zusätzliche Netzbereiche und eine virtuelle Firewall | Nur dokumentierte Verbindungen sind möglich. |
-| 07 · [Abnahme](Abnahme.md) | Soll-Ist-Protokoll und Wiederanlauf | Jede Aussage hat einen Prüfweg und ein eigenes Ergebnis. |
+| [00 · Planung](Nachbau.md) | Ressourcen, Startreihenfolge und sechs Bauphasen | Für jede Sitzung sind die benötigten Gäste und ihre Abhängigkeiten klar. |
+| [01 · VMware Workstation](VMware.md) | Installation, virtuelle Netze, Windows und Ubuntu | Ein Gast startet mit der vorgesehenen Hardware im richtigen Netz. |
+| [02 · OPNsense](Netzwerk.md#fw01) | FW01 mit sieben Adaptern, Aliassen und Filterregeln | Auf FW01 findest du die Regel zu einer konkreten Sperre. |
+| [03 · Identität](Identitaet.md) | [DC01](Identitaet.md#dc01), [DC02](Identitaet.md#dc02), [Gruppen](Identitaet.md#konten), [JUMP01](Identitaet.md#jump01) und [ADCS01](Identitaet.md#adcs01) | Beide DCs replizieren. Nur der Pilot erhält das vorgesehene Zertifikat. |
+| [04 · Anwendungen](Dienste.md) | [FILE01](Dienste.md#file01) mit NTFS und SMB, [SQL01](Dienste.md#sql01) mit gMSA | Die Datei ist nur für die richtige Gruppe lesbar. Ein Restore enthält den Testdatensatz. |
+| [05 · Windows 11](Clients.md) | [WS01](Clients.md#ws01), [WS02](Clients.md#ws02), [WS03](Clients.md#ws03), GPOs und [Windows LAPS](Clients.md#laps) | Der Richtlinienvergleich erklärt die Unterschiede der drei Clients. |
+| [06 · Monitoring](Monitoring.md#siem01) | SIEM01, Wazuh, Sysmon und Firewallmeldungen | Du findest den Testvorgang lokal und zentral wieder. |
+| [07 · DMZ](Web.md#web01) | WEB01 mit nginx und TLS | WS03 erhält die Statusdatei. Der gleiche Weg ist für WS01 blockiert. |
+| [08 · Offline-Übungen](Uebungsnetz.md) | [AUSWERT01](Uebungsnetz.md#auswert01) und [PROBE01](Uebungsnetz.md#probe01) | Doppelte Ereignisse und eine abweichende Dateiversion werden erkannt. |
+| [09 · Abnahme](Abnahme.md) | Prüffälle, Störungsanalyse, Rückbau | Jede Aussage hat einen Prüfweg und ein Feld für die tatsächliche Beobachtung. |
 
 <a name="simulation"></a>
 
 ## Acht Fälle ohne VMware ausprobieren
 
-Du hast nur einen Laptop und PowerShell? Lade das Repository über **Code → Download ZIP** herunter, entpacke es und öffne den Ordner mit [Test-Labor.ps1](Test-Labor.ps1). Lies das Skript vor dem Start. Öffne PowerShell im selben Ordner und starte den lokalen Test.
+Du brauchst nur PowerShell 7 und die Datei [Test-Labor.ps1](Test-Labor.ps1). Lade das Repository über **Code → Download ZIP** herunter. Entpacke das Archiv, prüfe das Skript und öffne PowerShell im entpackten Ordner. Beachte die geltenden Ausführungsrichtlinien.
 
 ```powershell
 .\Test-Labor.ps1 -Simulation
 ```
 
-Der Schalter ersetzt die DNS-, Domänen-, Netzwerk- und Dateiantworten durch feste Beispieldaten. Die Auswertung ist dieselbe wie auf PC1. Der Test benötigt keine Administratorrechte und kontaktiert keine Server. Falls eine lokale Richtlinie Skripte sperrt, lass sie unverändert und gehe die Beispiele hier durch.
-
-**Getestet** · Alle acht Fälle liefen lokal unter PowerShell 7.7.0 durch. Unter Windows PowerShell 5.1 wurde die Syntax geprüft. Die Ausführung war dort durch die lokale Richtlinie gesperrt.
-
-**Erwarteter Auszug**
+Der Schalter verwendet feste Beispieldaten. Es werden weder Anmeldungen ausprobiert noch Server kontaktiert. Der Test läuft auch ohne VMware. Die letzte Zeile eines erfolgreichen Durchlaufs lautet
 
 ```text
-PASS  SPERRE  - Gast ohne Leserecht
-...
-PASS  SMB  - Gast erreicht SMB nicht
-PASS  GAST  - Gast darf unerwartet lesen
-PASS  RECHTE  - Leser wird abgewiesen
 8/8 Simulationen bestanden. Keine VMware-Abnahme.
 ```
 
-**Was bedeutet PASS bei einem Fehler?** Die Auswertung hat die vorbereitete Situation richtig erkannt. Wenn der Gast den Server gar nicht erreicht, ist die Berechtigung weiterhin unbekannt. Nur wenn der Dienst erreichbar ist, der Gast abgewiesen wird und der Leser unmittelbar davor und danach die Datei öffnen kann, ist die Gegenprobe aussagekräftig.
-
-<details>
-<summary><strong>Alle acht Fälle und ihre erwartete Diagnose</strong></summary>
-
-| Eingabe | Diagnose | Was ich im Labor als Nächstes prüfe |
-| --- | --- | --- |
-| Leserkonto liest den Solltext | LESEN | Gegenprobe mit Gastkonto |
-| Zugriff als Gast wird verweigert | SPERRE | Datei nochmals als Leser öffnen |
-| SRV-Eintrag fehlt | DNS | DNS-Einstellung und AD-Zone |
-| Vertrauensstellung gestört | KANAL | Domänenbeitritt und Uhrzeit |
-| FILE1 hat eine andere IP | ADRESSE | A-Eintrag und Netzadapter |
-| Gast erreicht TCP 445 nicht | SMB | Dienst und Netzwerkpfad |
-| Gast kann lesen | GAST | Zu breite Gruppen- oder Ordnerrechte |
-| Leser wird abgewiesen | RECHTE | Gruppenzugehörigkeit, Freigabe und NTFS |
-
-</details>
+**Warum acht Fälle?** Schon ein fehlender DNS-Diensteintrag kann verhindern, dass die Prüfung überhaupt bis zur Datei gelangt. Eine korrekt verweigerte Berechtigung und ein nicht erreichbarer Server sind zwei verschiedene Befunde. Die [Testmatrix](Abnahme.md#simulation) zeigt die Unterscheidung.
 
 ## Schnellstart
 
-Für den ersten Test in VMware brauchst du **drei** virtuelle Maschinen. Die restlichen elf gehören zu den späteren Übungen.
+1. **Nur den Dateifall nachbauen** · [Workstation](VMware.md) und [FW01](Netzwerk.md) einrichten. Danach [DC01 und DC02](Identitaet.md), [Testkonten](Identitaet.md#konten), [FILE01](Dienste.md#file01) und [WS01](Clients.md#ws01) vorbereiten. Die PKI- und LAPS-Abschnitte zunächst auslassen.
+2. **Den Unterschied belegen** · Mit zwei getrennten Anmeldungen dieselbe Datei prüfen. Lokal auf WS01 den [Live-Test](Abnahme.md#dateitest) erst nach Kontrolle der Testdomäne ausführen.
+3. **Den vollständigen Aufbau ergänzen** · Zum [Bauplan](Nachbau.md#baufolge) zurückkehren. Die übersprungenen Phasen nachholen, dann Zertifikate, SQL, Clientrichtlinien, Monitoring und DMZ zusammenführen.
 
-```mermaid
-flowchart LR
-    PC["PC1 · Arbeitsplatz"] -->|"1 · DNS und Anmeldung"| DC["DC1 · AD DS und DNS"]
-    PC -->|"2 · SMB auf TCP 445"| FS["FILE1 · Freigabe Lesen"]
-    PC -.->|"3 · später"| LOG["LOG1 · Wazuh"]
-    classDef base fill:#133b55,color:#fff,stroke:#39b6aa
-    classDef later fill:#253249,color:#fff,stroke:#b3bce0,stroke-dasharray:5 4
-    class PC,DC,FS base
-    class LOG later
-```
+[![Zuordnung der sieben virtuellen Netzadapter für OPNsense](Adapter.svg)](Netzwerk.md)
 
-1. [Netzplan in voller Größe öffnen](Netzplan.svg). In VMware ein eigenes LAN-Segment und drei Gäste einrichten. Für den Einstieg genügen zwei Windows-Server und ein domänenfähiger Windows-Client. Die [Aufbauanleitung](Nachbau.md) nennt die Laboradressen.
-2. Nach dem Domänenbeitritt und dem Anlegen der Freigabe auf **PC1** als gewöhnlicher Testbenutzer anmelden.
-3. [Test-Labor.ps1](Test-Labor.ps1) lokal prüfen und in einer PowerShell im Projektordner ausführen. Das Skript liest DNS, Domänenstatus und Dateizugriff. Es ändert weder Konten noch Berechtigungen.
+*Installationshilfe · Vergleiche die tatsächlich erkannten Adapter in VMware und OPNsense anhand der lokalen MAC-Adressen. Die Reihenfolge im Gast kann abweichen.*
 
-```powershell
-.\Test-Labor.ps1 -Rolle Leser
-```
+## Prüfstand und Grenzen
 
-4. Vollständig abmelden. Als zweites Konto anmelden und `.\Test-Labor.ps1 -Rolle Gast` ausführen. Im [Prüfprotokoll](Abnahme.md) beide Ergebnisse eintragen. Das Skript kann erst in einer aufgebauten Windows-Testdomäne einen aussagekräftigen Befund liefern.
-
-## Was verrät das Ergebnis?
-
-| Symptom | Erste Prüfung | Darum |
-| --- | --- | --- |
-| Der Name von FILE1 wird nicht aufgelöst | DNS-Adresse des Clients und Host-Eintrag | Ein SMB-Recht kann einen falschen DNS-Eintrag nicht korrigieren. |
-| Der Name stimmt, Port 445 bleibt zu | Serverdienst, Adapter und Firewall | Der Client erreicht die Dateifreigabe noch nicht. |
-| Nur ein Konto scheitert | Gruppen im aktuellen Anmeldetoken, Freigabe und NTFS | Eine neue Gruppenmitgliedschaft wird oft erst nach erneuter Anmeldung sichtbar. |
-| Das Windows-Ereignis fehlt in Wazuh | Zeitfenster, Ereigniskanal, Agent, Filter und Index | Ein laufender Agent garantiert noch keinen sichtbaren Treffer. |
-
-<details>
-<summary><strong>Welche Dateien gehören zum Projekt?</strong></summary>
-
-| Datei | Verwendung |
+| Status | Umfang |
 | --- | --- |
-| [Netzplan.svg](Netzplan.svg) | Verbindungen und Grenzen der geplanten fünf Netze |
-| [Nachbau.md](Nachbau.md) | Reihenfolge, Adressplan, Einrichtung und Kontrollpunkte |
-| [Test-Labor.ps1](Test-Labor.ps1) | Leseprüfung auf dem eigenen Laborclient nach der Einrichtung |
-| [Abnahme.md](Abnahme.md) | Testfälle und Dokumentation der Ergebnisse |
+| **Schritt beschrieben** | Alle 14 Positionen des öffentlichen Nachbaus mit Einrichtung, Prüfziel und Rückweg |
+| **Isoliert getestet** | Acht lokale PowerShell-Simulationen mit künstlichen Eingaben |
+| **Echte VMware-Abnahme ausstehend** | Installation, Datenflüsse, Rechte, Zertifikate, Protokolle und Wiederherstellungen |
 
-</details>
+Die Zeichnungen erklären die geplante Architektur. Sie sind keine Screenshots eines laufenden Systems. Verwende eigene Testidentitäten, rechtmäßig verfügbare Installationsmedien und einen getrennten Laborbereich. Keine Bridge zum Produktivnetz einrichten. Zugangsdaten, VM-Dateien, private Schlüssel und echte Ereignisse bleiben außerhalb des Repositorys.
 
-## Grenzen des Labors
-
-Alle Maschinen erhalten eigene Testidentitäten. Es werden keine Firmendaten oder produktiven Konten benötigt. Das [OPNsense-Heimnetz](https://github.com/Shanomac88/proxmox-homelab) ist ein separates Praxisprojekt. Die dort laufende Firewall ist kein Nachweis für eine bereits installierte Firewall im VMware-Lab.
-
-[Zum GitHub-Profil](https://github.com/Shanomac88)
+[Heimnetz mit Proxmox und OPNsense](https://github.com/Shanomac88/proxmox-homelab) · [Weitere Projekte](https://github.com/Shanomac88)
