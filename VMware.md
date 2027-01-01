@@ -64,6 +64,48 @@ Get-NetIPAddress -AddressFamily IPv4 |
 5. Für Windows 11 UEFI, Secure Boot und virtuelles TPM 2.0 verwenden. Je nach Workstation-Version muss zuerst unter **Options → Access Control** die erforderliche Verschlüsselung eingerichtet werden. Den Wiederherstellungsschlüssel sicher hinterlegen. Dann **Hardware → Add → Trusted Platform Module** prüfen. Fehlt die Option, Kompatibilität und Firmware prüfen, keine Installationsprüfung umgehen.
 6. Vor dem Einschalten die Konfiguration mit dem Inventar vergleichen. Nach der Installation das ISO auswerfen und einen Neustart von der virtuellen Platte kontrollieren. Für Windows VMware Tools über **VM → Install VMware Tools** aus dem virtuellen Laufwerk installieren und neu starten. Für Ubuntu das Paket `open-vm-tools` aus den zugelassenen Paketquellen verwenden. In den isolierten Gästen nur zuvor bereitgestellte Medien nutzen.
 
+<a name="vmx-pruefung"></a>
+
+### Vor dem Start prüfen, welches virtuelle Kabel steckt
+
+Die virtuelle Netzwerkkarte, das VMware-Netz und die IP-Adresse des Gasts sind drei getrennte Einstellungen. Ein Gast mit der richtigen Adresse im falschen VMnet erreicht sein Gateway nicht. Ein privates IP-Präfix allein belegt keine Isolation.
+
+```mermaid
+flowchart TD
+  A[VM-Einstellungen: Custom und erwartetes VMnet] --> B[Virtual Network Editor: Subnetz, Hostadapter und DHCP]
+  B --> C[Im Gast: Adresse, Maske und Gateway]
+  C --> D{Eigener Testpfad erreichbar?}
+  D -->|Ja| E[Erlaubte und gesperrte Verbindung getrennt prüfen]
+  D -->|Nein| F[Zuordnung abgleichen, bevor Regeln geändert werden]
+```
+
+1. Fahre die betroffene Labor-VM ordentlich herunter. Öffne in Workstation ihre Einstellungen und notiere für jede Netzwerkkarte die zugewiesene Verbindung. Ein gewöhnlicher Gast wie WS01 hat eine Karte. FW01 hat sieben Karten. Bei FW01 bleiben WAN und Reserve im Normaltest abgekoppelt. Vergleiche die Ansicht mit dem [Adapterplan](Netzwerk.md#fw01).
+2. Vergleiche das VMnet mit der Tabelle oben. Für WS01 gehört die Karte an **Custom → VMnet2**, VMware-DHCP ist dort aus und der Host hat dort keinen virtuellen Netzwerkadapter. Nutze das konkrete VMnet und den vorgesehenen Startzustand. Prüfe reservierte Adressen, bevor du den Gast einschaltest.
+3. Wenn du zusätzlich die gespeicherte Zuordnung lesen möchtest, öffne PowerShell im Ordner deiner ausgeschalteten **WS01-Labor-VM**. Der folgende Aufruf zeigt ausschließlich ausgewählte Adaptereigenschaften. Er verändert die Datei nicht. Passe den Dateinamen an, falls die VMX-Datei unter einem anderen Namen gespeichert wurde.
+
+```powershell
+$vmx = Get-Item -LiteralPath '.\WS01.vmx' -ErrorAction Stop
+Select-String -LiteralPath $vmx.FullName -Pattern '^\s*ethernet\d+\.(present|connectionType|vnet|startConnected)\s*=' |
+    ForEach-Object { $_.Line.Trim() }
+```
+
+Bei manueller Custom-Zuweisung kann die Ausgabe für WS01 beispielsweise so aussehen. Je nach Workstation-Fassung können Standardwerte in der Datei fehlen. Für den verlässlichen Startzustand prüfe deshalb zusätzlich das Kästchen **Connect at power on** in der Oberfläche.
+
+```text
+ethernet0.present = "TRUE"
+ethernet0.connectionType = "custom"
+ethernet0.vnet = "VMnet2"
+```
+
+| Beobachtung | Konkreter nächster Schritt |
+| --- | --- |
+| Die Karte ist auf `bridged` oder auf dem allgemeinen NAT-Netz eingestellt. | In den VM-Einstellungen auf das für diesen Gast vorgesehene Custom-Netz korrigieren. WAN von FW01 gesondert nach dessen Anleitung zuweisen. |
+| `vnet` zeigt auf VMnet1, obwohl hier WS01 liegen soll. | Nur die betroffene Gastkarte auf VMnet2 umstellen. Die Zuordnung im Editor anschließend erneut ablesen. |
+| Karte und VMnet stimmen, der Gast zeigt aber eine andere Adresse. | Im Gast die IPv4-Adresse, die Maske und das Gateway aus dem Inventar eintragen. Prüfe auch, ob eine zweite Karte aktiv ist. |
+| Das Übungsnetz erscheint als Custom, hat aber einen Hostadapter. | Im Virtual Network Editor prüfen, ob der Hostadapter für VMnet6 deaktiviert wurde. Bei FW01 kontrollieren, dass seine Reservekarte weder zur Laufzeit noch beim Start verbunden ist. |
+
+Die VMX-Ausgabe belegt nur, was für die VM gespeichert wurde. Sie prüft weder DHCP und Host-Routing noch die tatsächliche Firewallwirkung. Starte die Gäste erst nach dem Abgleich und notiere reale Befunde in der [Abnahme](Abnahme.md#pruefliste). Technischer Hintergrund zur Custom-Zuordnung steht im [Broadcom-Forum zu VMware-Workstation-Netzen](https://community.broadcom.com/vmware-cloud-foundation/communities/community-home/digestviewer/viewthread?CommunityKey=fb707ac3-9412-4fad-b7af-018f5da56d9f&GroupId=7171&MessageKey=52c17b7d-3b13-4a8f-ace9-4479f8d91b03).
+
 ## Windows-Grundzustand vor dem Beitritt
 
 1. Windows Server im Installer als **Desktopdarstellung** installieren. Auf dem Windows-Client eine lizenzierte Pro- oder Enterprise-Edition mit einem unterstützten betrieblichen Einrichtungsweg verwenden. Für eine Edition, die bei der Einrichtung eine Onlineverbindung benötigt, die Bereitstellung vor der Aufnahme ins isolierte Labor nach Herstellervorgabe abschließen. Keine persönlichen Konten oder produktiven Mandanten in das Lab übernehmen.
