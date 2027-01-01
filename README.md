@@ -17,7 +17,7 @@ In diesem Labor baust du die beteiligten Dienste selbst auf. Du prüfst jeden Ü
 *Die Nummern führen über das [Inventar](Nachbau.md#inventar) zum jeweiligen Aufbau. Die letzten beiden Gäste bleiben offline. Ein Klick öffnet den Netzplan in voller Größe.*
 
 > [!IMPORTANT]
-> Dies ist ein defensiver **Nachbau mit 14 Gästen**. Die älteren Projektstände zählen Firewall und Übungsrollen unterschiedlich. Die Nummern 13 und 14 sind eigene Offline-Beispiele. Der [Quellenabgleich](Nachbau.md#quellen) erklärt die offenen Zuordnungen. Die vollständige VMware-Abnahme steht aus.
+> Dies ist ein defensiver **Nachbau mit 14 Gästen**. Der Build Guide v4.0 nennt 14 VMs. Seine Inventartabelle führt 14 Endsysteme und eine eigene Firewall-VM. Der [Quellenabgleich](Nachbau.md#quellen) zeigt alle Originalrollen und ihre Zuordnung zum Nachbau. Die Nummern 13 und 14 sind eigene Offline-Beispiele. Die vollständige VMware-Abnahme steht aus.
 
 ## Inhaltsverzeichnis
 
