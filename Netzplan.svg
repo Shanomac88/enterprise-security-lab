@@ -1,68 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="688" viewBox="0 0 1280 688" role="img" aria-labelledby="title info">
-<title id="title">Enterprise Security Lab · Netzwerkplan mit 14 virtuellen Maschinen</title>
-<desc id="info">GW1 verbindet vier Laborbereiche. Das Übungsnetz mit zwei Maschinen hat keinen Anschluss an GW1. Der Einstieg besteht aus DC1, FILE1 und PC1.</desc>
-<rect width="1280" height="688" rx="26" fill="#0b182c"/>
-<g font-family="Segoe UI,Arial,sans-serif" fill="#f3f8ff">
-<text x="44" y="52" font-size="17" font-weight="700" fill="#65e4d1" letter-spacing="3">VMWARE WORKSTATION    /    LABORPLAN</text>
-<text x="44" y="112" font-size="48" font-weight="700">Enterprise Security Lab</text>
-<rect x="1018" y="38" width="220" height="84" rx="15" fill="#142b44"/>
-<text x="1041" y="91" font-size="42" font-weight="700">14</text>
-<text x="1107" y="72" font-size="16" font-weight="700" fill="#93b3cc">GEPLANTE</text>
-<text x="1107" y="96" font-size="16" font-weight="700" fill="#93b3cc">MASCHINEN</text>
-<path d="M640 215V250M188 285V250H1091V285M489 250V285M790 250V285" fill="none" stroke="#708da9" stroke-width="3"/>
-<rect x="405" y="157" width="470" height="62" rx="15" fill="#203b59" stroke="#7193b4" stroke-width="1.5"/>
-<path d="M438 172L454 178V189Q454 199 438 205Q422 199 422 189V178Z" fill="none" stroke="#73dfd0" stroke-width="2.4"/>
-<text x="470" y="196" font-size="23" font-weight="700">GW1 · Virtuelle Firewall</text>
-<text x="779" y="195" font-size="19" fill="#c6d9eb">1 VM</text>
-<g transform="translate(44 286)">
-<rect width="288" height="226" rx="15" fill="#142840"/>
-<rect x="20" y="22" width="34" height="5" rx="2.5" fill="#14b8a6"/>
-<circle cx="144" cy="0" r="6" fill="#14b8a6"/>
-<text x="267" y="31" font-size="16" text-anchor="end" fill="#aac1d9">7 VMs</text>
-<text x="20" y="62" font-size="18" font-weight="700" fill="#14b8a6">IDENTITÄT &amp; BETRIEB</text>
-<text x="20" y="92" font-size="19" font-family="Consolas,monospace" fill="#c3d6e8">172.22.10.0/24</text>
-<path d="M20 111H268" stroke="#34506c"/>
-<text x="20" y="144" font-size="21" font-weight="700">DC1 · DC2 · FILE1</text>
-<text x="20" y="176" font-size="19" fill="#cfdeec">CA1 · LOG1 · ADMIN1</text>
-<text x="20" y="204" font-size="19" fill="#cfdeec">PC1 als erster Testclient</text></g>
-<g transform="translate(345 286)">
-<rect width="288" height="226" rx="15" fill="#142840"/>
-<rect x="20" y="22" width="34" height="5" rx="2.5" fill="#60a5fa"/>
-<circle cx="144" cy="0" r="6" fill="#60a5fa"/>
-<text x="267" y="31" font-size="16" text-anchor="end" fill="#aac1d9">1 VM</text>
-<text x="20" y="62" font-size="18" font-weight="700" fill="#60a5fa">CLIENTS</text>
-<text x="20" y="92" font-size="19" font-family="Consolas,monospace" fill="#c3d6e8">172.22.20.0/24</text>
-<path d="M20 111H268" stroke="#34506c"/>
-<text x="20" y="144" font-size="21" font-weight="700">PC2</text>
-<text x="20" y="176" font-size="19" fill="#cfdeec">Zweiter Testclient</text>
-<text x="20" y="204" font-size="19" fill="#cfdeec">Segmentgrenzen prüfen</text></g>
-<g transform="translate(646 286)">
-<rect width="288" height="226" rx="15" fill="#142840"/>
-<rect x="20" y="22" width="34" height="5" rx="2.5" fill="#a78bfa"/>
-<circle cx="144" cy="0" r="6" fill="#a78bfa"/>
-<text x="267" y="31" font-size="16" text-anchor="end" fill="#aac1d9">2 VMs</text>
-<text x="20" y="62" font-size="18" font-weight="700" fill="#a78bfa">ANWENDUNGEN</text>
-<text x="20" y="92" font-size="19" font-family="Consolas,monospace" fill="#c3d6e8">172.22.30.0/24</text>
-<path d="M20 111H268" stroke="#34506c"/>
-<text x="20" y="144" font-size="21" font-weight="700">APP1 · DB1</text>
-<text x="20" y="176" font-size="19" fill="#cfdeec">Testanwendung</text>
-<text x="20" y="204" font-size="19" fill="#cfdeec">und Datenbank</text></g>
-<g transform="translate(947 286)">
-<rect width="288" height="226" rx="15" fill="#142840"/>
-<rect x="20" y="22" width="34" height="5" rx="2.5" fill="#f5ae5d"/>
-<circle cx="144" cy="0" r="6" fill="#f5ae5d"/>
-<text x="267" y="31" font-size="16" text-anchor="end" fill="#aac1d9">1 VM</text>
-<text x="20" y="62" font-size="18" font-weight="700" fill="#f5ae5d">WEB</text>
-<text x="20" y="92" font-size="19" font-family="Consolas,monospace" fill="#c3d6e8">172.22.40.0/24</text>
-<path d="M20 111H268" stroke="#34506c"/>
-<text x="20" y="144" font-size="21" font-weight="700">WEB1</text>
-<text x="20" y="176" font-size="19" fill="#cfdeec">Interner Webdienst</text>
-<text x="20" y="204" font-size="19" fill="#cfdeec">HTTPS testen</text></g>
-<rect x="44" y="539" width="1191" height="89" rx="15" fill="#172539" stroke="#889bb0" stroke-width="2" stroke-dasharray="8 8"/>
-<text x="67" y="576" font-size="20" font-weight="700" fill="#dbe6f5">ISOLIERTES ÜBUNGSNETZ</text>
-<text x="67" y="606" font-size="19" font-family="Consolas,monospace" fill="#b9c9de">172.22.50.0/24</text>
-<text x="440" y="592" font-size="22" font-weight="700">Übungsclient · Testserver</text>
-<text x="818" y="592" font-size="19" fill="#ccd9ea">Kein Gateway, keine Bridge</text>
-<text x="1212" y="592" text-anchor="end" font-size="19">2 VMs</text>
-<text x="44" y="664" font-size="17" fill="#a5bdd6">Einstieg mit 3 VMs    /    DC1 + FILE1 + PC1 im selben LAN-Segment    /    Alle Adressen sind Laborwerte.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="960" viewBox="0 0 1320 960" role="img" aria-labelledby="tit desc"><title id="tit">Enterprise Security Lab</title><desc id="desc">Die Firewall verbindet fünf interne Netze. Die letzten zwei Maschinen liegen ohne Uplink im sechsten Segment. Alle Maschinen sind einzeln nummeriert.</desc>
+<rect width="1320" height="960" rx="24" fill="#0b182c"/><g font-family="Segoe UI,Arial,sans-serif" fill="#f3f8ff"><text x="44" y="52" font-size="18" font-weight="700" fill="#70e4d3" letter-spacing="3">ARCHITEKTUR     /     DEFENSIVER NACHBAU</text><text x="44" y="111" font-size="46" font-weight="700">Enterprise Security Lab</text>
+<path d="M658 192H793 M660 245V295 M177 336V295H1144V336 M418 336V295 M660 336V295 M902 336V295" fill="none" stroke="#7193b4" stroke-width="4"/>
+<rect x="45" y="154" width="364" height="91" rx="16" fill="#142840"/>
+<text x="69" y="191" font-size="24" fill="#c7d7e9" font-weight="700" text-anchor="start">VMnet8 · NAT</text>
+<text x="69" y="222" font-size="21" fill="#f4f9ff" font-weight="500" text-anchor="start">Nur für Wartung</text>
+<path d="M409 199 H455" stroke="#7193b4" stroke-width="3" stroke-dasharray="8 7"/><rect x="455" y="154" width="410" height="91" rx="16" fill="#193d4a"/>
+<text x="660" y="190" font-size="27" fill="#70e4d3" font-weight="700" text-anchor="middle">01   FW01 · OPNsense</text>
+<text x="660" y="222" font-size="21" fill="#c4d9e7" font-weight="500" text-anchor="middle">7 Adapter · 1 bleibt getrennt</text>
+<rect x="911" y="154" width="363" height="91" rx="16" fill="#142840"/>
+<text x="933" y="190" font-size="25" fill="#f1f8fe" font-weight="700" text-anchor="start">14 Gäste · 6 Zonen</text>
+<text x="933" y="222" font-size="21" fill="#f4f9ff" font-weight="500" text-anchor="start">Adressen als Laborwerte</text>
+<rect x="60" y="336" width="232" height="373" rx="16" fill="#142840"/>
+<circle cx="176" cy="336" r="6" fill="#64dfc9"/><text x="77" y="377" font-size="21" fill="#64dfc9" font-weight="700" text-anchor="start">VMnet1 / SERVER</text>
+<text x="77" y="410" font-size="20" fill="#adc4d9" font-weight="500" text-anchor="start">172.22.10.0/24</text>
+<path d="M76 432h200" stroke="#365471" stroke-width="2"/><text x="77" y="472" font-size="17" fill="#64dfc9" font-weight="700" text-anchor="start">02</text>
+<text x="110" y="472" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">DC01</text>
+<text x="274" y="472" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.10</text>
+<text x="77" y="514" font-size="17" fill="#64dfc9" font-weight="700" text-anchor="start">03</text>
+<text x="110" y="514" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">DC02</text>
+<text x="274" y="514" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.11</text>
+<text x="77" y="556" font-size="17" fill="#64dfc9" font-weight="700" text-anchor="start">05</text>
+<text x="110" y="556" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">ADCS01</text>
+<text x="274" y="556" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.40</text>
+<text x="77" y="598" font-size="17" fill="#64dfc9" font-weight="700" text-anchor="start">06</text>
+<text x="110" y="598" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">FILE01</text>
+<text x="274" y="598" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.30</text>
+<text x="77" y="640" font-size="17" fill="#64dfc9" font-weight="700" text-anchor="start">07</text>
+<text x="110" y="640" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">SQL01</text>
+<text x="274" y="640" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.50</text>
+<text x="77" y="684" font-size="19" fill="#a4bdd2" font-weight="500" text-anchor="start">5 Gäste</text>
+<rect x="302" y="336" width="232" height="373" rx="16" fill="#142840"/>
+<circle cx="418" cy="336" r="6" fill="#84beff"/><text x="319" y="377" font-size="21" fill="#84beff" font-weight="700" text-anchor="start">VMnet2 / CLIENT</text>
+<text x="319" y="410" font-size="20" fill="#adc4d9" font-weight="500" text-anchor="start">172.22.20.0/24</text>
+<path d="M318 432h200" stroke="#365471" stroke-width="2"/><text x="319" y="472" font-size="17" fill="#84beff" font-weight="700" text-anchor="start">08</text>
+<text x="352" y="472" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">WS01</text>
+<text x="516" y="472" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.21</text>
+<text x="319" y="514" font-size="17" fill="#84beff" font-weight="700" text-anchor="start">09</text>
+<text x="352" y="514" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">WS02</text>
+<text x="516" y="514" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.22</text>
+<text x="319" y="556" font-size="17" fill="#84beff" font-weight="700" text-anchor="start">10</text>
+<text x="352" y="556" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">WS03</text>
+<text x="516" y="556" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.23</text>
+<text x="319" y="684" font-size="19" fill="#a4bdd2" font-weight="500" text-anchor="start">3 Gäste</text>
+<rect x="544" y="336" width="232" height="373" rx="16" fill="#142840"/>
+<circle cx="660" cy="336" r="6" fill="#c6a5ff"/><text x="561" y="377" font-size="21" fill="#c6a5ff" font-weight="700" text-anchor="start">VMnet3 / ADMIN</text>
+<text x="561" y="410" font-size="20" fill="#adc4d9" font-weight="500" text-anchor="start">172.22.30.0/24</text>
+<path d="M560 432h200" stroke="#365471" stroke-width="2"/><text x="561" y="472" font-size="17" fill="#c6a5ff" font-weight="700" text-anchor="start">04</text>
+<text x="594" y="472" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">JUMP01</text>
+<text x="758" y="472" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.10</text>
+<text x="561" y="684" font-size="19" fill="#a4bdd2" font-weight="500" text-anchor="start">1 Gast</text>
+<rect x="786" y="336" width="232" height="373" rx="16" fill="#142840"/>
+<circle cx="902" cy="336" r="6" fill="#ffc375"/><text x="803" y="377" font-size="21" fill="#ffc375" font-weight="700" text-anchor="start">VMnet4 / LOG</text>
+<text x="803" y="410" font-size="20" fill="#adc4d9" font-weight="500" text-anchor="start">172.22.40.0/24</text>
+<path d="M802 432h200" stroke="#365471" stroke-width="2"/><text x="803" y="472" font-size="17" fill="#ffc375" font-weight="700" text-anchor="start">11</text>
+<text x="836" y="472" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">SIEM01</text>
+<text x="1000" y="472" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.10</text>
+<text x="803" y="684" font-size="19" fill="#a4bdd2" font-weight="500" text-anchor="start">1 Gast</text>
+<rect x="1028" y="336" width="232" height="373" rx="16" fill="#142840"/>
+<circle cx="1144" cy="336" r="6" fill="#87d5ff"/><text x="1045" y="377" font-size="21" fill="#87d5ff" font-weight="700" text-anchor="start">VMnet5 / DMZ</text>
+<text x="1045" y="410" font-size="20" fill="#adc4d9" font-weight="500" text-anchor="start">172.22.50.0/24</text>
+<path d="M1044 432h200" stroke="#365471" stroke-width="2"/><text x="1045" y="472" font-size="17" fill="#87d5ff" font-weight="700" text-anchor="start">12</text>
+<text x="1078" y="472" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="start">WEB01</text>
+<text x="1242" y="472" font-size="19" fill="#b4cbe0" font-weight="400" text-anchor="end">.10</text>
+<text x="1045" y="684" font-size="19" fill="#a4bdd2" font-weight="500" text-anchor="start">1 Gast</text>
+<rect x="60" y="741" width="1200" height="136" rx="14" fill="#172539" stroke="#879fb8" stroke-dasharray="8 8" stroke-width="2"/><text x="78" y="781" font-size="23" fill="#d7e6f4" font-weight="700" text-anchor="start">VMnet6 / ISOLIERT</text>
+<text x="78" y="818" font-size="21" fill="#f4f9ff" font-weight="500" text-anchor="start">172.22.60.0/24</text>
+<text x="421" y="779" font-size="24" fill="#f3f8ff" font-weight="700" text-anchor="start">13   AUSWERT01   .10</text>
+<text x="850" y="779" font-size="24" fill="#f3f8ff" font-weight="700" text-anchor="start">14   PROBE01   .20</text>
+<text x="421" y="825" font-size="22" fill="#c7d8e6" font-weight="500" text-anchor="start">Beispielrollen · kein Gateway, kein Hostadapter, kein Uplink</text>
+<text x="60" y="923" font-size="21" fill="#c4d7ec" font-weight="500" text-anchor="start">Linie = FW01 verbunden     /     Rahmen = isoliert     /     .xx = Hostanteil der Adresse     /     Feste IPs im Lab</text>
+
 </g></svg>
