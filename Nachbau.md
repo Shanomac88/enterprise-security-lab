@@ -2,6 +2,8 @@
 
 **Projektstand** · Konzept für 14 virtuelle Maschinen. Der folgende Aufbau ist ein Übungsplan. Alle Adressen, Rollen und Testkonten sind Beispiele. Für die vollständige Installation und die Abnahme liegen keine Ergebnisse vor.
 
+> **Ohne Installation einsteigen** · [Acht Situationen lokal simulieren](README.md#simulation). Die Simulation prüft die Auswertung. Für die folgenden Schritte brauchst du echte Test-VMs.
+
 **Prüffrage** · Kann ein Mitarbeiter mit einem Laborkonto eine freigegebene Datei lesen und kann der Support den zugehörigen Anmeldevorgang im zentralen Ereignissystem nachvollziehen?
 
 [Übersicht](README.md) · [Netzplan](Netzplan.svg) · [Grundnetz](#grundnetz) · [Domäne](#domaene) · [SMB](#freigabe) · [PKI](#zertifikate) · [Wazuh](#wazuh) · [Ausbau](#ausbau)
@@ -98,7 +100,7 @@ Auf FILE1 unter **Eigenschaften → Sicherheit → Erweitert → Effektiver Zugr
 .\Test-Labor.ps1 -Rolle Gast
 ```
 
-Das [Skript](Test-Labor.ps1) setzt die Beispielnamen, Adressen und die Domäne exakt voraus. Falls eine lokale Richtlinie die Ausführung verhindert, die beschriebenen manuellen Prüfungen verwenden. Keine Ausführungsrichtlinie lockern. Für den Schreibtest und die positive Gegenprobe das [Prüfprotokoll](Abnahme.md) verwenden.
+Das [Skript](Test-Labor.ps1) setzt die Beispielnamen, Adressen und die Domäne exakt voraus. Falls eine lokale Richtlinie die Ausführung verhindert, die beschriebenen manuellen Prüfungen verwenden. Keine Ausführungsrichtlinie lockern. Falls der Vertrauensstellungstest mit fehlenden Rechten abbricht, den Kanal auf PC1 separat durch den Laboradministrator prüfen lassen. Den Dateitest weiter im Explorer unter dem jeweiligen Testkonto durchführen. Keine höheren Rechte an die Testkonten vergeben. Für den Schreibtest und die positive Gegenprobe das [Prüfprotokoll](Abnahme.md) verwenden.
 
 <a name="zertifikate"></a>
 
